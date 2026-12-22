@@ -62,3 +62,17 @@ opt.cursorline = true
 opt.cursorcolumn = true
 opt.colorcolumn = "80"
 
+
+-- Diagnostic signs (clean ASCII/Unicode symbols without Nerd Font dependency)
+vim.diagnostic.config({
+    virtual_text = true,
+    signs = {
+        text = {
+            [vim.diagnostic.severity.ERROR] = "E",
+            [vim.diagnostic.severity.WARN] = "W",
+            [vim.diagnostic.severity.HINT] = "H",
+            [vim.diagnostic.severity.INFO] = "I",
+        },
+    },
+})
+

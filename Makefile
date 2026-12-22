@@ -1,5 +1,7 @@
 CHECK_GIT_STATUS = git status -s | sed 's/"/|/g'
 
+# TODO: go to just!!
+
 
 help:
 	@cat Makefile

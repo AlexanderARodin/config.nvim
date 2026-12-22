@@ -13,6 +13,6 @@ require("config.lazy")
 -- Set default colorscheme (built-in: koehler, zaibatsu, habamax, retrobox)
 --
 -- TODO: needs to select later
--- vim.cmd.colorscheme("koehler")
+vim.cmd.colorscheme("koehler")
 -- vim.cmd.colorscheme("zaibatsu")
 

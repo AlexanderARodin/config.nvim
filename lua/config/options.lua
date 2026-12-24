@@ -17,7 +17,6 @@ function _G.UserStatuslineMode()
     local mode = vim.api.nvim_get_mode().mode
     return mode_labels[mode] or mode_labels[mode:sub(1, 1)] or mode:upper()
 end
-opt.showmode = false         -- Mode is shown in the statusline
 opt.statusline = " %{v:lua.UserStatuslineMode()} | %<%f%m%r%h%w | %y | %l:%c "
 
 

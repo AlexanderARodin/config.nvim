@@ -1,14 +1,37 @@
 local opt = vim.opt
 
+-- Statusline mode indicator
+local mode_labels = {
+    n = "NORMAL",
+    i = "INSERT",
+    v = "VISUAL",
+    V = "V-LINE",
+    ["\22"] = "V-BLOCK",
+    c = "COMMAND",
+    t = "TERMINAL",
+    R = "REPLACE",
+    s = "SELECT",
+    S = "S-LINE",
+}
+function _G.UserStatuslineMode()
+    local mode = vim.api.nvim_get_mode().mode
+    return mode_labels[mode] or mode_labels[mode:sub(1, 1)] or mode:upper()
+end
+opt.showmode = false         -- Mode is shown in the statusline
+opt.statusline = " %{v:lua.UserStatuslineMode()} | %<%f%m%r%h%w | %y | %l:%c "
+
+
 -- Line numbers
 opt.number = true
 opt.relativenumber = true
 
--- Indentation (4 spaces default, standard for Rust)
+-- Indentation defaults (matching system Vim configuration)
 opt.tabstop = 4
+opt.softtabstop = 4
 opt.shiftwidth = 4
-opt.expandtab = true
-opt.smartindent = true
+opt.expandtab = false
+opt.smartindent = false
+opt.autoindent = false
 
 -- Search
 opt.ignorecase = true
@@ -39,18 +62,10 @@ opt.updatetime = 250         -- Faster CursorHold trigger (ms) for diagnostics &
 opt.timeoutlen = 400
 opt.ttimeoutlen = 10
 
--- v1
--- Whitespace characters (optional: enable with opt.list = true)
--- opt.list = true
--- opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
-
--- v2
 -- Visualize whitespace and horizontal overflow (useful with wrap = false)
 opt.list = true
 opt.listchars = {
-    tab = "> ",
-    multispace = " ",
-    lead = " ",
+    tab = "» ",
     trail = "·",
     nbsp = "␣",
     extends = "▶",

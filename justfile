@@ -1,6 +1,3 @@
-# TODO: update version
-#set no-cd := true
-
 # System metadata evaluated once at startup
 host := `hostname -s`
 user := `id -un`
@@ -11,8 +8,7 @@ user := `id -un`
 
 # Full sync with remote repo
 @sync: _pre_sync _commitall _pull _push
-	# TODO: update version
-	#echo '<-- (\{\{recipe_name()\}\})'
+	echo '<-- ({{recipe_name()}})'
 @_pre_sync:
 	echo '--> (sync)'
 

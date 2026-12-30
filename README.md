@@ -101,6 +101,25 @@ Ensure `opencode` is installed and available in `$PATH`.
 | `<Space>hr` | Normal | Reset (revert) Git hunk |
 | `<Space>hb` | Normal | Show Git blame for current line |
 
+### Completion (`blink.cmp`, Insert & Command-line modes)
+
+Completion menu opens automatically as you type. Menu items come from LSP
+(Rust, `Cargo.toml`), the current buffer, and file paths — other languages
+need an LSP server configured to get semantic completion.
+
+| Key | Mode | Action |
+| :--- | :--- | :--- |
+| `<Tab>` | Insert | Accept completion / jump to next snippet placeholder (normal Tab when nothing to do) |
+| `<S-Tab>` | Insert | Jump to previous snippet placeholder |
+| `<C-n>` / `<C-p>` | Insert | Select next / previous item |
+| `<C-y>` | Insert | Accept selected item (or first item if none selected) |
+| `<C-e>` | Insert | Cancel / close menu |
+| `<C-Space>` | Insert | Open menu / show docs / hide |
+| `<C-b>` / `<C-f>` | Insert | Scroll docs popup up / down |
+| `<C-k>` | Insert | Toggle signature help |
+| `<Tab>` / `<S-Tab>` | Command | Cycle command-line completions |
+| `<C-y>` / `<C-e>` | Command | Accept / cancel command-line completion |
+
 ### Rust (`after/ftplugin/rust.lua`, `.rs` buffers only)
 
 | Key | Action |
